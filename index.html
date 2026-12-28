@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Nguyễn Duy Anh’s computer science portfolio. Competitive programming, AI research in education, and student leadership in Hanoi.">
+  <meta name="description" content="Nguyen Duy Anh’s computer science portfolio. Competitive programming, AI research in education, and student leadership in Hanoi.">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#dce8a2">
-  <title>Nguyễn Duy Anh · Computer Science Portfolio</title>
+  <meta name="theme-color" content="#fffef7">
+  <title>Nguyen Duy Anh · Algorithms and education research</title>
   <link rel="stylesheet" href="./styles.css">
   <script src="./site.js" defer></script>
 </head>
@@ -15,11 +15,13 @@
   <header class="site-header">
     <div class="wrap nav">
       <a class="brand" href="#main"><span aria-hidden="true">DA</span> Duy Anh</a>
-      <nav aria-label="Main navigation">
-        <a href="#competitions">Competitions</a>
+      <button hidden id="menu" aria-controls="links" aria-expanded="false">Menu</button>
+      <nav id="links" aria-label="Main navigation">
+        <a href="#programming">Programming</a>
         <a href="#research">Research</a>
-        <a href="#community">Community</a>
         <a href="#education">Education</a>
+        <a href="#competitions">Awards</a>
+        <a href="#community">Community</a>
       </nav>
       <button id="theme" type="button" hidden>Theme</button>
     </div>
@@ -29,113 +31,72 @@
       <div class="wrap hero-layout">
         <div class="intro">
           <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Informatics student · Hanoi, Vietnam</p>
-          <h1 id="name">Nguyễn<br><em>Duy Anh</em><span>.</span></h1>
-          <p class="lede">I compete in programming contests and study how students learn. My latest research started with a question: what can 960 students in Hanoi tell us about motivation and school performance?</p>
+          <h1 id="name">Nguyen<br><em>Duy Anh</em><span>.</span></h1>
+          <p class="lede">I design algorithms with my teammates in programming contests and use machine learning to study how students learn.</p>
           <div class="actions">
-            <a class="button primary" href="#competitions">Explore my work <span aria-hidden="true">↘</span></a>
+            <a class="button primary" href="#programming">Explore my work <span aria-hidden="true">↘</span></a>
             <a class="button secondary" href="./assets/Nguyen-Duy-Anh-CV.pdf">View CV <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <figure class="hero-art">
-          <figcaption>Insertion sort</figcaption>
-          <div class="sort-bars" role="img" aria-label="Insertion sort moves each bar left until the bars are ordered from shortest to tallest.">
-            <span style="--value:1; --slot:0">1</span>
-            <span style="--value:2; --slot:1">2</span>
-            <span style="--value:3; --slot:2">3</span>
-            <span style="--value:4; --slot:3">4</span>
-            <span style="--value:5; --slot:4">5</span>
-            <span style="--value:6; --slot:5">6</span>
-            <span style="--value:7; --slot:6">7</span>
-            <span style="--value:8; --slot:7">8</span>
-            <span style="--value:9; --slot:8">9</span>
-            <span style="--value:10; --slot:9">10</span>
+        <figure class="hero-art" id="demo">
+          <figcaption>Shortest path <span id="route">A → H</span></figcaption>
+          <div class="network">
+            <svg viewBox="0 0 480 278" aria-hidden="true" id="edges"></svg>
+            <div id="nodes" role="group" aria-label="Choose start and destination"></div>
           </div>
-          <div class="sort-controls" hidden>
-            <span id="sort-status">Sorted</span>
-            <button type="button" id="sort-toggle">Pause</button>
-            <button type="button" id="sort-replay">Replay</button>
+          <p id="readout" aria-live="polite">Find the lowest total cost from A to H.</p>
+          <div class="controls">
+            <button id="play">Play</button>
+            <button id="step">Step</button>
+            <button id="replay">Replay</button>
+            <button id="choose">Change endpoints</button>
           </div>
+          <details class="accessible"><summary>Graph data</summary><p id="weights"></p></details>
         </figure>
       </div>
     </section>
-
-    <section class="section wrap" id="competitions" aria-labelledby="competition-title">
-      <div class="section-head">
-        <h2 id="competition-title">Competitive<br><em>programming.</em></h2>
-        <p>In individual contests I work through a problem on my own. At ICPC, I also have to explain my approach and check my teammates’ solutions.</p>
+    <div class="interests"><div class="wrap">Competitive programming <span>✳</span> Machine learning <span>✳</span> Education research</div></div>
+    <section class="section wrap" id="programming">
+      <p class="meta">Competitive programming</p>
+      <h2>Seven problems, <em>one team.</em></h2>
+      <div class="pair">
+        <article><h3>Working on my own</h3><p>I ranked in the top ten across Grades 10–12 in my school’s selection exam. At the Vietnam National Olympiad in Informatics, I represented my school and won Third Prize.</p></article>
+        <article><h3>Reviewing a teammate’s solution</h3><p>At the national ICPC contest, I designed algorithms and reviewed solutions with my teammates. We solved seven problems and finished seventh. At the northern provincial contest, we matched the winners’ problem count. Penalty time decided the result.</p></article>
       </div>
-      <div class="featured">
-        <article class="medal medal-feature">
-          <p class="meta">2025–26 · National</p>
-          <p class="result">Third Prize</p>
-          <h3>Vietnam National Olympiad in Informatics</h3>
-          <p>I ranked in the top ten across Grades 10–12 in the selection exam and represented my school at nationals.</p>
-        </article>
-        <article class="medal">
-          <p class="meta">2026 · National</p>
-          <p class="result">Co-Silver Medal</p>
-          <h3>Vietnam National ICPC Contest</h3>
-          <p>I designed algorithms and reviewed solutions with my teammates. We solved seven problems and finished seventh.</p>
-        </article>
-        <article class="medal">
-          <p class="meta">Nov 2026 · Northern Provincial</p>
-          <p class="result">Co-Gold Medal</p>
-          <h3>Vietnam ICPC Northern Provincial Contest</h3>
-          <p>We solved as many problems as the winners. Penalty time broke the tie, and we finished in the top three.</p>
-        </article>
-      </div>
-      <div class="record">
-        <article><time datetime="2026-04">Apr 2026</time><div><h3>Northern Delta and Coastal Informatics Competition</h3><p>Competed in Grade 11 Informatics at the regional contest for specialized high schools in Bắc Ninh.</p></div><strong>Bronze Medal</strong></article>
-        <article><time datetime="2026-04">Apr 2026</time><div><h3>Central and Central Highlands Informatics Olympiad</h3><p>Competed in the Super Cup division of the regional programming olympiad.</p></div><strong>Bronze Medal</strong></article>
-        <article><time datetime="2025">2025</time><div><h3>Hùng Vương Summer Camp Olympiad</h3><p>Competed in the Grade 11 division at the 19th edition of the olympiad.</p></div><strong>Silver Medal</strong></article>
-      </div>
+      <details id="walkthrough">
+        <summary>How Dijkstra’s algorithm finds the shortest path</summary>
+        <p>Each number on a line is the cost of crossing it in either direction. From A, going straight to B costs 4. Going through C costs 2 + 1 = 3. Taking an extra hop saves one unit.</p>
+        <p>Start with a cost of zero at the source. Choose the unvisited node with the lowest known cost, then check each neighbouring route. Keep a new route only if it costs less. Once the destination is the lowest-cost unvisited node, the shortest path is settled.</p>
+        <a href="#demo" id="try-graph">Try the first step from A ↑</a>
+      </details>
     </section>
-
-    <section class="section research" id="research" aria-labelledby="research-title">
+    <section class="section research" id="research">
       <div class="wrap">
-        <div class="section-head"><h2 id="research-title">Research.</h2></div>
-        <div class="research-grid">
-          <article class="research-project">
-            <p class="meta">Co-author · Hanoi · December 2026</p>
-            <h3>What can a school survey tell us about academic performance?</h3>
-            <p>My co-authors and I studied responses from <strong>960 students in Grades 10–12</strong> in Hanoi. We asked how motivation, academic confidence and the school environment related to the results students reported.</p>
-            <p class="distinction">Honorable Mention · School Science and Engineering Fair</p>
-          </article>
-          <article class="research-contribution">
-            <p class="meta">Model comparison</p>
-            <h3>Learning motivation ranked first.</h3>
-            <p>Our linear regression explained 51.2% of the variation in self-reported performance. A random forest explained more and made smaller prediction errors.</p>
-            <p>We used SHAP to see which factors mattered most to the model. Motivation ranked highest. Greater confidence and a more supportive school environment also went with higher reported results.</p>
-            <p><cite>Journal of Psychology and Education</cite>, 32(12), part 2, pp. 537–541.</p>
-          </article>
+        <p class="meta">Research · Co-author · December 2026</p>
+        <h2>What predicts how well students <em>say they’re doing?</em></h2>
+        <div class="metrics">
+          <div><strong>960</strong>students surveyed in Hanoi</div>
+          <div><strong>10–12</strong>grades represented</div>
+          <div><strong>51.2%</strong>of variation explained by linear regression</div>
         </div>
+        <div class="pair">
+          <article><h3>Comparing two models</h3><p>My co-authors and I analysed how students described their experiences at school and their own academic performance. We first used linear regression. It explained just over half the variation in reported performance across students.</p><p>We then compared it with a random forest, which combines predictions from many decision trees. It explained more of the variation and made smaller prediction errors.</p></article>
+          <article><h3>Why motivation stood out</h3><p>We used SHAP to examine how each factor contributed to the random forest’s predictions. Learning motivation ranked first. Students who felt more confident and supported at school also tended to report better results.</p><p>Students reported their own results. The survey can show an association, but it cannot tell us whether increasing motivation would raise grades.</p></article>
+        </div>
+        <p class="citation"><cite>Journal of Psychology and Education</cite>, 32(12), part 2, pp. 537–541. · Honorable Mention, School Science and Engineering Fair</p>
       </div>
     </section>
-
-    <section class="section wrap" id="community" aria-labelledby="community-title">
-      <div class="section-head"><h2 id="community-title">Leadership<br><em>&amp; community.</em></h2></div>
-      <div class="record community">
-        <article><p class="meta">Head of Organization · 2026</p><div><h3>CSP Hackathon</h3><p>I led the organizing team and coordinated logistics for our annual programming contest for incoming Informatics students.</p></div></article>
-        <article><p class="meta">Head of Public Relations</p><div><h3>Tram Project</h3><p>I led the public relations team promoting the preservation of traditional East Asian cultural values.</p></div></article>
-        <article><p class="meta">Participant</p><div><h3>Connected World Club</h3><p>Took part in student-led club activities outside the Informatics program.</p></div></article>
-        <article><p class="meta">Volunteer · 2026</p><div><h3>Red Flamboyant Campaign</h3><p>The Hanoi National University of Education Youth Union commended my service. My diary of the campaign won Third Prize at school.</p></div></article>
-        <article><p class="meta">Member · 2025–26</p><div><h3>School Volunteer Team</h3><p>I volunteered at school events in the second semester of Grade 11 and received recognition from the school Youth Union.</p></div></article>
-        <article><p class="meta">Public relations · 2025</p><div><h3>CSP English Club</h3><p>I helped publicize the club’s “Fight the Krampus” event.</p></div></article>
-        <article><p class="meta">School activities · 2026</p><div><h3>History and sport</h3><p>I won Third Prize in the school history competition about the events of April 30, 1975, and another Third Prize with my Grade 11 tug-of-war team on Youth Union Day.</p></div></article>
-      </div>
-    </section>
-
-    <section class="section academics" id="education" aria-labelledby="education-title">
+    <section class="section academics" id="education">
       <div class="wrap">
-        <div class="section-head"><h2 id="education-title">Education.</h2></div>
+        <h2>Education.</h2>
         <div class="education">
           <div class="school">
-            <p class="meta">Aug 2024–present · Hanoi, Vietnam</p>
-            <h3>High School for Gifted Students,<br>Hanoi National University of Education</h3>
-            <p>Specialized Program in Informatics</p>
+            <h3>High School for Gifted Students, Hanoi National University of Education</h3>
+            <p>Specialized Program in Informatics · Hanoi, Vietnam</p>
             <div class="school-honors">
-              <article><p class="meta">2024</p><h4>Entrance Scholarship</h4><p>Received on entering the specialized Informatics program in Grade 10.</p></article>
-              <article><p class="meta">Sep 2026</p><h4>Three-Good Student Award · School level</h4><p>Recognized for academic achievement, conduct, and physical fitness.</p></article>
+              <article><p class="meta">August 2024 · Grade 10</p><h4>Entrance Scholarship</h4><p>I received a scholarship when I entered the specialized Informatics class.</p></article>
+              <article><p class="meta">2025–26 · Grade 11</p><h4>National Olympiad selection</h4><p>I earned a place on the school team alongside students selected across three grades.</p><div class="evidence-links"><a class="proof" href="./assets/honours/selection.webp?v=2" aria-label="Preview: National Olympiad · School team participation" data-title="National Olympiad · School team participation" target="_blank" rel="noopener noreferrer"><img loading="lazy" alt="" src="./assets/honours/selection.webp?v=2"><span>View certificate <b aria-hidden="true">↗</b></span></a></div></article>
+              <article><p class="meta">September 2026 · Grade 12</p><h4>Three-Good Student Award</h4><p>My school recognised my academic achievement, conduct and physical fitness in the previous school year.</p><div class="evidence-links"><a class="proof" href="./assets/honours/student.webp?v=2" aria-label="Preview: Three-Good Student Award · School level" data-title="Three-Good Student Award · School level" target="_blank" rel="noopener noreferrer"><img loading="lazy" alt="" src="./assets/honours/student.webp?v=2"><span>View certificate <b aria-hidden="true">↗</b></span></a></div></article>
             </div>
           </div>
           <dl class="scores">
@@ -149,12 +110,57 @@
         </div>
       </div>
     </section>
+    <section class="section wrap" id="competitions">
+      <h2>Honours <em>&amp; awards.</em></h2>
+      <p class="evidence-intro">Select a result for the story behind it. Open a certificate to see the original wording.</p>
+      <div class="awards">
+        <div class="award-row"><details><summary><span class="meta">2025–26</span><span>Vietnam National Olympiad in Informatics</span><strong>Third Prize</strong></summary><p>I represented my school at nationals after ranking in the top ten in the school selection exam across Grades 10–12.</p></details><a class="proof" href="./assets/honours/national.webp?v=2" aria-label="Preview: Vietnam National Olympiad in Informatics · Third Prize" data-title="Vietnam National Olympiad in Informatics · Third Prize" target="_blank" rel="noopener noreferrer"><img loading="lazy" alt="" src="./assets/honours/national.webp?v=2"><span>Preview <b aria-hidden="true">↗</b></span></a></div>
+        <div class="award-row"><details><summary><span class="meta">2026</span><span>Vietnam National ICPC Contest</span><strong>Co-Silver Medal</strong></summary><p>I designed algorithms and checked solutions with teammates. We solved seven problems and finished seventh nationally.</p></details></div>
+        <div class="award-row"><details><summary><span class="meta">Nov 2026</span><span>ICPC Northern Provincial Contest</span><strong>Co-Gold Medal</strong></summary><p>Our team finished in the top three. We solved as many problems as the winners and finished behind them on penalty time.</p></details></div>
+        <div class="award-row"><details><summary><span class="meta">Apr 2026</span><span>Northern Delta and Coastal Informatics Competition</span><strong>Bronze Medal</strong></summary><p>I represented my school in Grade 11 Informatics at the 17th regional contest for specialized high schools in Bac Ninh on April 24.</p></details><a class="proof" href="./assets/honours/coast.webp?v=2" aria-label="Preview: Northern Delta and Coastal Informatics Competition · Bronze Medal" data-title="Northern Delta and Coastal Informatics Competition · Bronze Medal" target="_blank" rel="noopener noreferrer"><img loading="lazy" alt="" src="./assets/honours/coast.webp?v=2"><span>Preview <b aria-hidden="true">↗</b></span></a></div>
+        <div class="award-row"><details><summary><span class="meta">Apr 2026</span><span>Central and Central Highlands Informatics Olympiad</span><strong>Bronze Medal</strong></summary><p>I competed in the Super Cup division of the seventh regional olympiad in Da Nang on April 13.</p></details><a class="proof" href="./assets/honours/central.webp?v=2" aria-label="Preview: Central and Central Highlands Informatics Olympiad · Bronze Medal" data-title="Central and Central Highlands Informatics Olympiad · Bronze Medal" target="_blank" rel="noopener noreferrer"><img loading="lazy" alt="" src="./assets/honours/central.webp?v=2"><span>Preview <b aria-hidden="true">↗</b></span></a></div>
+        <div class="award-row"><details><summary><span class="meta">Aug 2025</span><span>19th Hung Vuong Summer Camp Olympiad</span><strong>Silver Medal</strong></summary><p>I competed in Grade 11 Informatics in Phu Tho on August 8, 2025.</p></details><a class="proof" href="./assets/honours/summer.webp?v=2" aria-label="Preview: 19th Hung Vuong Summer Camp Olympiad · Silver Medal" data-title="19th Hung Vuong Summer Camp Olympiad · Silver Medal" target="_blank" rel="noopener noreferrer"><img loading="lazy" alt="" src="./assets/honours/summer.webp?v=2"><span>Preview <b aria-hidden="true">↗</b></span></a></div>
+      </div>
+    </section>
+    <section class="section academics" id="community">
+      <div class="wrap">
+        <h2>Leadership <em>&amp; community.</em></h2>
+        <div class="pair">
+          <article><p class="meta">Head of Organization · 2026</p><h3>CSP Hackathon</h3><p>Our school welcomes incoming Informatics students with a programming contest each year. I led the team that organised the event and coordinated logistics for the competition.</p><div class="evidence-links"><a class="proof" href="./assets/honours/hackathon.webp?v=2" aria-label="Preview: CSP Hackathon · Head of Organization" data-title="CSP Hackathon · Head of Organization" target="_blank" rel="noopener noreferrer"><img loading="lazy" alt="" src="./assets/honours/hackathon.webp?v=2"><span>View certificate <b aria-hidden="true">↗</b></span></a></div></article>
+          <article><p class="meta">Volunteer · 2026</p><h3>Red Flamboyant Campaign</h3><p>I kept a diary of my volunteer work during the campaign. It won Third Prize in the school competition. The Hanoi National University of Education Youth Union also commended my service.</p><div class="evidence-links"><a class="proof" href="./assets/honours/diary.webp?v=2" aria-label="Preview: Red Flamboyant Campaign · Third Prize, campaign diary" data-title="Red Flamboyant Campaign · Third Prize, campaign diary" target="_blank" rel="noopener noreferrer"><img loading="lazy" alt="" src="./assets/honours/diary.webp?v=2"><span>View certificate <b aria-hidden="true">↗</b></span></a></div></article>
+        </div>
+        <div class="record community">
+          <article><h3>Tram Project</h3><p>I led the public relations team promoting the preservation of traditional East Asian cultural values.</p></article>
+          <article><h3>School Volunteer Team</h3><p>I volunteered at school events in the second semester of Grade 11. The school Youth Union recognised my contributions in 2025–26.</p><div class="evidence-links"><a class="proof" href="./assets/honours/volunteer.webp?v=2" aria-label="Preview: School Volunteer Team · Second semester, Grade 11" data-title="School Volunteer Team · Second semester, Grade 11" target="_blank" rel="noopener noreferrer"><img loading="lazy" alt="" src="./assets/honours/volunteer.webp?v=2"><span>View certificate <b aria-hidden="true">↗</b></span></a></div></article>
+          <article><h3>CSP English Club</h3><p>I helped publicise “Fight the Krampus” with the club’s public relations team in 2025.</p><div class="evidence-links"><a class="proof" href="./assets/honours/english.webp?v=2" aria-label="Preview: CSP English Club · Public relations" data-title="CSP English Club · Public relations" target="_blank" rel="noopener noreferrer"><img loading="lazy" alt="" src="./assets/honours/english.webp?v=2"><span>View certificate <b aria-hidden="true">↗</b></span></a></div></article>
+          <article><h3>Connected World Club</h3><p>I joined peers in student-led activities outside my Informatics programme.</p></article>
+          <article><h3>History and sport</h3><p>I won Third Prize in our school history competition about April 30, 1975. My Grade 11 tug-of-war team also earned Third Prize on Youth Union Day.</p><div class="evidence-links"><a class="proof" href="./assets/honours/history.webp?v=2" aria-label="Preview: April 30 History Competition · Third Prize" data-title="April 30 History Competition · Third Prize" target="_blank" rel="noopener noreferrer"><img loading="lazy" alt="" src="./assets/honours/history.webp?v=2"><span>History <b aria-hidden="true">↗</b></span></a><a class="proof" href="./assets/honours/sport.webp?v=2" aria-label="Preview: Grade 11 Tug-of-War · Third Prize" data-title="Grade 11 Tug-of-War · Third Prize" target="_blank" rel="noopener noreferrer"><img loading="lazy" alt="" src="./assets/honours/sport.webp?v=2"><span>Tug-of-war <b aria-hidden="true">↗</b></span></a></div></article>
+        </div>
+      </div>
+    </section>
   </main>
   <footer class="footer">
     <div class="wrap footer-layout">
-      <div><h2>Nguyễn Duy Anh</h2><a href="#main">Back to top ↑</a></div>
+      <div><h2>Nguyen Duy Anh</h2><a href="#main">Back to top ↑</a></div>
       <a class="button secondary" href="./assets/Nguyen-Duy-Anh-CV.pdf">View CV <span aria-hidden="true">↗</span></a>
     </div>
   </footer>
+  <dialog id="certificate" aria-labelledby="proof-title" aria-describedby="proof-note">
+    <div class="reader">
+      <div class="reader-top">
+        <div><p class="meta">Certificate · Nguyen Duy Anh</p><h2 id="proof-title"></h2></div>
+        <button type="button" id="dismiss" autofocus>Close <span aria-hidden="true">×</span></button>
+      </div>
+      <div class="reader-tools">
+        <button type="button" id="shrink" aria-label="Zoom out">−</button>
+        <button type="button" id="fit" aria-label="Fit certificate to window">Fit</button>
+        <button type="button" id="grow" aria-label="Zoom in">+</button>
+        <output id="scale" aria-label="Zoom level">100%</output>
+        <a id="separate" rel="noopener noreferrer" target="_blank">Open in new tab ↗</a>
+      </div>
+      <div class="scan" tabindex="0" role="region" aria-label="Certificate preview. Scroll when zoomed."><img id="document-image" alt=""></div>
+      <p id="proof-note">Full certificate · Signatures blurred and birth details hidden where applicable.</p>
+    </div>
+  </dialog>
 </body>
 </html>
